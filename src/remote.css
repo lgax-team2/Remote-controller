@@ -1,0 +1,210 @@
+/* 테레비:ZONE 폰 리모컨. 기준 화면 390×844 (아이폰), 좁거나 넓어도 비율 유지 */
+:root {
+  --bg: #121317;
+  --panel: #25272d; /* 방향키 바탕 */
+  --chip: #2b2d35; /* 뒤로·홈·음량·채널 */
+  --chip-press: #3a3d47;
+  --line: #2c2e34;
+  --accent: #a50034; /* LG 레드 */
+  --accent-press: #c4003e;
+  --text: #ffffff;
+  --sub: #d9d9de;
+  --dpad: min(80vw, 310px);
+  --ok: calc(var(--dpad) * 0.34);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.remote {
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 머리: 로고 + 이름 + 연결 점 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--line);
+}
+.logo {
+  height: 22px;
+}
+.name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.conn {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777;
+}
+.conn.open {
+  background: #3ecf6e;
+}
+.conn.closed {
+  background: #e0524f;
+}
+
+/* 눌러서 말하기 */
+.talk {
+  background: var(--accent);
+  border-radius: 20px;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.12s, transform 0.12s;
+}
+.talk strong {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.talk small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.talk:active,
+.talk.on {
+  background: var(--accent-press);
+  transform: scale(0.98);
+}
+
+/* 방향키: 원 안에 45° 돌린 2×2 칸 → 위·오른쪽·왼쪽·아래 네 조각 */
+.dpad {
+  position: relative;
+  width: var(--dpad);
+  height: var(--dpad);
+  margin: 2px auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.quads {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 10px;
+  transform: rotate(45deg);
+}
+.quad {
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  transition: background 0.1s;
+}
+.quad svg {
+  transform: rotate(-45deg); /* 돌린 칸 안에서 화살표는 똑바로 */
+}
+.quad:active {
+  background: var(--chip-press);
+}
+.ok {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ok);
+  height: var(--ok);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 12px var(--bg);
+  font-size: 19px;
+  font-weight: 700;
+  transition: background 0.1s;
+}
+.ok:active {
+  background: var(--accent-press);
+}
+
+/* 뒤로·홈 */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+}
+.pill {
+  background: var(--chip);
+  border-radius: 999px;
+  min-width: 78px;
+  height: 58px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pill:active {
+  background: var(--chip-press);
+}
+
+/* 음량·채널 */
+.rockers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+.rocker {
+  background: var(--chip);
+  border-radius: 16px;
+  padding: 22px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.rocker > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.pair {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+}
+.pair button {
+  background: transparent;
+  width: 64px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.pair button:active {
+  background: var(--chip-press);
+}
